@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 155" width="280" height="155">
+  <defs>
+    <linearGradient id="bg_gallery-wi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="155" fill="url(#bg_gallery-wi)"/>
+  <circle cx="248" cy="24" r="52" fill="#FEF08A" fill-opacity="0.18"/>
+  <circle cx="28" cy="140" r="46" fill="#FFFFFF" fill-opacity="0.14"/>
+  <!-- Trophy / Diploma / Grad Cap -->
+           <g transform="translate(88,26)">
+             <path d="M22 18 H82 V46 C82 68 68 80 52 80 C36 80 22 68 22 46 Z" fill="#FDE047"/>
+             <path d="M22 26 H8 C8 46 14 54 24 54" stroke="#FEF08A" stroke-width="6" fill="none" stroke-linecap="round"/>
+             <path d="M82 26 H96 C96 46 90 54 80 54" stroke="#FEF08A" stroke-width="6" fill="none" stroke-linecap="round"/>
+             <rect x="44" y="78" width="16" height="16" fill="#F59E0B"/>
+             <rect x="28" y="92" width="48" height="14" rx="5" fill="#0F2C59"/>
+             <text x="52" y="56" text-anchor="middle" font-family="Arial" font-size="24" font-weight="900" fill="#B45309">A</text>
+           </g>
+           <!-- Diploma scroll -->
+           <g transform="translate(186,84) rotate(-20)">
+             <rect x="0" y="0" width="66" height="22" rx="11" fill="#FFFFFF"/>
+             <rect x="26" y="-2" width="14" height="26" rx="4" fill="#DC2626"/>
+           </g>
+           <!-- Confetti -->
+           <rect x="46" y="42" width="10" height="10" rx="2" fill="#34D399" transform="rotate(24 51 47)"/>
+           <circle cx="64" cy="96" r="6" fill="#38BDF8"/>
+           <rect x="218" y="40" width="12" height="6" rx="3" fill="#FEF08A" transform="rotate(-35 224 43)"/>
+           <circle cx="240" cy="64" r="5" fill="#A78BFA"/>
+</svg>

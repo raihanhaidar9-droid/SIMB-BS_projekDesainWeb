@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 155" width="280" height="155">
+  <defs>
+    <linearGradient id="bg_gallery-bi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="155" fill="url(#bg_gallery-bi)"/>
+  <circle cx="248" cy="24" r="52" fill="#FDE047" fill-opacity="0.18"/>
+  <circle cx="28" cy="140" r="46" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle cx="88" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.22"/>
+           <circle cx="88" cy="78" r="18" fill="#FED7AA"/>
+           <path d="M62 128 C64 98 112 98 114 128 Z" fill="#0F2C59"/>
+           <circle cx="192" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.22"/>
+           <circle cx="192" cy="78" r="18" fill="#FDE68A"/>
+           <path d="M166 128 C168 98 216 98 218 128 Z" fill="#0EA5E9"/>
+           <!-- Speech bubbles -->
+           <rect x="108" y="34" width="66" height="30" rx="12" fill="#FFFFFF"/>
+           <polygon points="122,64 114,74 134,64" fill="#FFFFFF"/>
+           <rect x="118" y="44" width="46" height="5" rx="2.5" fill="#A78BFA"/>
+           <rect x="118" y="53" width="32" height="5" rx="2.5" fill="#F472B6"/>
+           <rect x="104" y="88" width="70" height="28" rx="12" fill="#FEF08A"/>
+           <rect x="116" y="98" width="46" height="5" rx="2.5" fill="#D97706"/>
+           <rect x="116" y="106" width="34" height="4" rx="2" fill="#F59E0B"/>
+           <path d="M40 38 L44 48 L54 52 L44 56 L40 66 L36 56 L26 52 L36 48 Z" fill="#FDE047"/>
+</svg>

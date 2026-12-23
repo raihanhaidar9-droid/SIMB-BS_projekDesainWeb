@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="260" height="180">
+  <defs>
+    <linearGradient id="empBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="130" cy="145" rx="95" ry="18" fill="#CBD5E1" fill-opacity="0.45"/>
+  <rect x="64" y="34" width="132" height="98" rx="16" fill="url(#empBg)" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="82" y="54" width="70" height="10" rx="5" fill="#60A5FA"/>
+  <rect x="82" y="72" width="96" height="8" rx="4" fill="#A5B4FC"/>
+  <rect x="82" y="88" width="80" height="8" rx="4" fill="#C4B5FD"/>
+  <rect x="82" y="104" width="52" height="8" rx="4" fill="#FDE68A"/>
+  <!-- Magnifying glass -->
+  <circle cx="176" cy="96" r="24" fill="#FFFFFF" stroke="#1E56A0" stroke-width="6"/>
+  <line x1="194" y1="114" x2="216" y2="136" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M167 96 L185 96 M176 87 L176 105" stroke="#FB7185" stroke-width="3.5" stroke-linecap="round" transform="rotate(45 176 96)"/>
+  <circle cx="48" cy="60" r="8" fill="#FBBF24"/>
+  <circle cx="212" cy="48" r="6" fill="#34D399"/>
+  <circle cx="52" cy="110" r="5" fill="#F472B6"/>
+</svg>

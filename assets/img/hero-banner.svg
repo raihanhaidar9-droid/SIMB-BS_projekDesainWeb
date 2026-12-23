@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420">
+  <defs>
+    <linearGradient id="hSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="cardW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#F0F7FF" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="tealG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="roseG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="navyG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F2C59"/>
+    </linearGradient>
+    <linearGradient id="purpleG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="hShad" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#071630" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Abstract colorful blobs -->
+  <circle cx="360" cy="210" r="180" fill="url(#hSky)"/>
+  <circle cx="545" cy="95" r="78" fill="#FBBF24" fill-opacity="0.28"/>
+  <circle cx="135" cy="310" r="70" fill="#2DD4BF" fill-opacity="0.26"/>
+  <circle cx="560" cy="325" r="55" fill="#FB7185" fill-opacity="0.25"/>
+  <path d="M50 360 Q200 320 350 350 T640 330 L640 410 L50 410 Z" fill="#1E56A0" fill-opacity="0.22"/>
+
+  <!-- Campus building silhouette behind -->
+  <g opacity="0.28" fill="#E0F2FE">
+    <rect x="190" y="135" width="300" height="195" rx="8"/>
+    <polygon points="175,138 340,70 505,138"/>
+    <rect x="215" y="160" width="24" height="160" rx="4"/>
+    <rect x="265" y="160" width="24" height="160" rx="4"/>
+    <rect x="391" y="160" width="24" height="160" rx="4"/>
+    <rect x="441" y="160" width="24" height="160" rx="4"/>
+    <rect x="315" y="245" width="50" height="85" rx="25" fill="#0F2C59"/>
+  </g>
+
+  <!-- Floating Main Dashboard Card -->
+  <g filter="url(#hShad)">
+    <rect x="160" y="110" width="360" height="230" rx="20" fill="url(#cardW)"/>
+    <rect x="160" y="110" width="360" height="44" rx="20" fill="url(#navyG)"/>
+    <rect x="160" y="134" width="360" height="20" fill="url(#navyG)"/>
+    <!-- Window dots -->
+    <circle cx="186" cy="132" r="5.5" fill="#FB7185"/>
+    <circle cx="204" cy="132" r="5.5" fill="#FBBF24"/>
+    <circle cx="222" cy="132" r="5.5" fill="#34D399"/>
+    <rect x="248" y="125" width="160" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.2"/>
+
+    <!-- Mini bar chart inside card -->
+    <rect x="184" y="172" width="142" height="90" rx="12" fill="#EEF2FF"/>
+    <text x="196" y="191" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#1E3A8A">Progres Bimbingan</text>
+    <rect x="198" y="226" width="16" height="26" rx="4" fill="#60A5FA"/>
+    <rect x="221" y="210" width="16" height="42" rx="4" fill="#818CF8"/>
+    <rect x="244" y="200" width="16" height="52" rx="4" fill="#34D399"/>
+    <rect x="267" y="216" width="16" height="36" rx="4" fill="#FBBF24"/>
+    <rect x="290" y="196" width="16" height="56" rx="4" fill="#F43F5E"/>
+
+    <!-- Progress ring & list -->
+    <rect x="338" y="172" width="158" height="90" rx="12" fill="#ECFEFF"/>
+    <circle cx="380" cy="217" r="28" fill="none" stroke="#CCFBF1" stroke-width="8"/>
+    <circle cx="380" cy="217" r="28" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="140 176" stroke-linecap="round" transform="rotate(-90 380 217)"/>
+    <text x="380" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F766E">88.5</text>
+    <rect x="420" y="198" width="60" height="8" rx="4" fill="#0D9488"/>
+    <rect x="420" y="213" width="48" height="7" rx="3.5" fill="#5EEAD4"/>
+    <rect x="420" y="227" width="54" height="7" rx="3.5" fill="#99F6E4"/>
+
+    <!-- Bottom timeline rows -->
+    <rect x="184" y="274" width="312" height="22" rx="6" fill="#F1F5F9"/>
+    <circle cx="198" cy="285" r="5" fill="#10B981"/>
+    <rect x="210" y="281" width="110" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="434" y="278" width="50" height="14" rx="7" fill="#D1FAE5"/>
+    <text x="459" y="288" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#047857">LULUS</text>
+
+    <rect x="184" y="302" width="312" height="22" rx="6" fill="#F8FAFC"/>
+    <circle cx="198" cy="313" r="5" fill="#F59E0B"/>
+    <rect x="210" y="309" width="135" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="426" y="306" width="58" height="14" rx="7" fill="#FEF3C7"/>
+    <text x="455" y="316" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#B45309">REVISI</text>
+  </g>
+
+  <!-- Floating Student Illustration (Left) -->
+  <g filter="url(#hShad)">
+    <circle cx="118" cy="212" r="56" fill="url(#tealG)"/>
+    <!-- Stylized Student -->
+    <path d="M84 260 C88 228 148 228 152 260 Z" fill="#1E3A8A"/>
+    <path d="M106 232 L118 250 L130 232" fill="#FFFFFF"/>
+    <circle cx="118" cy="198" r="21" fill="#FCD3B5"/>
+    <!-- Hair -->
+    <path d="M97 195 C97 175 139 175 139 195 C135 186 105 184 97 195 Z" fill="#1F2937"/>
+    <!-- Glasses -->
+    <rect x="104" y="195" width="11" height="8" rx="3" fill="none" stroke="#1E2937" stroke-width="1.8"/>
+    <rect x="121" y="195" width="11" height="8" rx="3" fill="none" stroke="#1E2937" stroke-width="1.8"/>
+    <line x1="115" y1="199" x2="121" y2="199" stroke="#1E2937" stroke-width="1.8"/>
+    <!-- Smile -->
+    <path d="M113 209 Q118 214 123 209" stroke="#B45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Floating Mini Graduation Cap -->
+    <g transform="translate(88,150) rotate(-14)">
+      <polygon points="30,0 60,12 30,24 0,12" fill="#0F2C59"/>
+      <rect x="15" y="14" width="30" height="10" rx="3" fill="#1E56A0"/>
+      <line x1="56" y1="12" x2="56" y2="30" stroke="#FBBF24" stroke-width="2.5"/>
+      <circle cx="56" cy="31" r="4" fill="#FDE047"/>
+    </g>
+  </g>
+
+  <!-- Floating Lecturer Card (Top Right) -->
+  <g filter="url(#hShad)">
+    <rect x="462" y="54" width="174" height="72" rx="16" fill="#FFFFFF"/>
+    <circle cx="496" cy="90" r="21" fill="url(#purpleG)"/>
+    <circle cx="496" cy="84" r="8" fill="#FDE2CC"/>
+    <path d="M482 104 C484 93 508 93 510 104 Z" fill="#FFFFFF"/>
+    <text x="526" y="84" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F2C59">5 Dosen Aktif</text>
+    <text x="526" y="100" font-family="Arial" font-size="9.5" fill="#64748B">Pembimbing &amp; Penguji</text>
+    <rect x="526" y="106" width="88" height="6" rx="3" fill="#E2E8F0"/>
+    <rect x="526" y="106" width="72" height="6" rx="3" fill="#8B5CF6"/>
+  </g>
+
+  <!-- Floating Gold Trophy Badge (Bottom Right) -->
+  <g filter="url(#hShad)">
+    <rect x="456" y="294" width="184" height="74" rx="16" fill="url(#goldG)"/>
+    <circle cx="494" cy="331" r="22" fill="#FFFFFF" fill-opacity="0.9"/>
+    <text x="494" y="339" text-anchor="middle" font-size="22" font-weight="900" fill="#D97706">A</text>
+    <text x="526" y="324" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F2C59">Predikat Lulus!</text>
+    <text x="526" y="341" font-family="Arial" font-size="10" font-weight="600" fill="#451A03">Nilai Akhir: 88.50</text>
+    <text x="526" y="355" font-family="Arial" font-size="8.5" fill="#78350F">Sidang Pendadaran OK</text>
+  </g>
+
+  <!-- Floating Books Stack (Top Left) -->
+  <g filter="url(#hShad)" transform="translate(86,52)">
+    <rect x="0" y="0" width="142" height="54" rx="14" fill="url(#roseG)"/>
+    <rect x="14" y="14" width="32" height="9" rx="3" fill="#FFFFFF"/>
+    <rect x="18" y="24" width="30" height="9" rx="3" fill="#FEF08A"/>
+    <rect x="12" y="34" width="34" height="9" rx="3" fill="#BAE6FD"/>
+    <text x="56" y="26" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">8 Tabel 3NF</text>
+    <text x="56" y="40" font-family="Arial" font-size="9" fill="#FFE4E6">Terintegrasi Penuh</text>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FDE047">
+    <path d="M290 42 L294 52 L304 56 L294 60 L290 70 L286 60 L276 56 L286 52 Z"/>
+    <path d="M625 200 L628 207 L635 210 L628 213 L625 220 L622 213 L615 210 L622 207 Z" fill="#FFFFFF"/>
+    <circle cx="420" cy="70" r="4" fill="#67E8F9"/>
+    <circle cx="72" cy="140" r="5" fill="#FCA5A5"/>
+    <circle cx="330" cy="378" r="6" fill="#FDE047"/>
+    <circle cx="195" cy="368" r="4" fill="#5EEAD4"/>
+  </g>
+</svg>

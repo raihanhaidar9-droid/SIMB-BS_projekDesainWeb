@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  <defs>
+    <style>
+      .tbl-head { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 800; fill: #FFFFFF; }
+      .col-name { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #1E293B; }
+      .col-key  { font-family: Consolas, 'Courier New', monospace; font-size: 10px; font-weight: 700; }
+      .card-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 800; fill: #0F2C59; }
+    </style>
+    <filter id="tShad" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F2C59" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="650" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1120" height="58" rx="18" fill="#0F2C59"/>
+  <rect x="0" y="34" width="1120" height="24" fill="#0F2C59"/>
+  <text x="560" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">ERD Relasional — Database bimbingan_skripsi (8 Tabel • Normalisasi 3NF)</text>
+
+  <!-- Relation Lines (zero box collisions) -->
+  <g stroke="#1E56A0" stroke-width="2.4" fill="none" stroke-linejoin="round">
+    <!-- MAHASISWA 1 : 0..1 SKRIPSI -->
+    <path d="M270 155 H390"/>
+    <!-- SKRIPSI 1 : 0..1 HASIL_SKRIPSI -->
+    <path d="M680 155 H810"/>
+    <!-- SKRIPSI 1 : N PEMBIMBING -->
+    <path d="M535 232 V275"/>
+    <!-- DOSEN 1 : N PEMBIMBING -->
+    <path d="M270 356 H390"/>
+    <!-- SKRIPSI 1 : N BIMBINGAN -->
+    <path d="M645 232 V258 H772 V365 H810"/>
+    <!-- DOSEN 1 : N BIMBINGAN (cleanly routed between PEMBIMBING y=407 and SIDANG y=448) -->
+    <path d="M270 398 H312 V427 H754 V418 H810" stroke="#0284C7" stroke-dasharray="6,3"/>
+    <!-- SKRIPSI 1 : N SIDANG -->
+    <path d="M430 232 V258 H350 V518 H390" stroke="#059669"/>
+    <!-- SIDANG 1 : N PENGUJI -->
+    <path d="M680 526 H810" stroke="#E11D48"/>
+    <!-- DOSEN 1 : N PENGUJI (cleanly routed below SIDANG y=602) -->
+    <path d="M145 426 V618 H778 V562 H810" stroke="#E11D48" stroke-dasharray="6,3"/>
+  </g>
+
+  <!-- Cardinality labels -->
+  <g>
+    <rect x="278" y="133" width="20" height="17" rx="4" fill="#DBEAFE"/><text x="288" y="146" text-anchor="middle" class="card-lbl">1</text>
+    <rect x="350" y="133" width="32" height="17" rx="4" fill="#FEF3C7"/><text x="366" y="146" text-anchor="middle" class="card-lbl">0..1</text>
+    <rect x="688" y="133" width="20" height="17" rx="4" fill="#DBEAFE"/><text x="698" y="146" text-anchor="middle" class="card-lbl">1</text>
+    <rect x="770" y="133" width="32" height="17" rx="4" fill="#FEF3C7"/><text x="786" y="146" text-anchor="middle" class="card-lbl">0..1</text>
+    <rect x="542" y="244" width="28" height="17" rx="4" fill="#EDE9FE"/><text x="556" y="257" text-anchor="middle" class="card-lbl">1:N</text>
+    <rect x="310" y="334" width="28" height="17" rx="4" fill="#EDE9FE"/><text x="324" y="347" text-anchor="middle" class="card-lbl">1:N</text>
+    <rect x="730" y="503" width="28" height="17" rx="4" fill="#FFE4E6"/><text x="744" y="516" text-anchor="middle" class="card-lbl">1:N</text>
+    <rect x="782" y="344" width="20" height="17" rx="4" fill="#E0F2FE"/><text x="792" y="357" text-anchor="middle" class="card-lbl">N</text>
+    <rect x="782" y="397" width="20" height="17" rx="4" fill="#E0F2FE"/><text x="792" y="410" text-anchor="middle" class="card-lbl">N</text>
+    <rect x="358" y="497" width="22" height="17" rx="4" fill="#D1FAE5"/><text x="369" y="510" text-anchor="middle" class="card-lbl">N</text>
+    <rect x="782" y="541" width="20" height="17" rx="4" fill="#FFE4E6"/><text x="792" y="554" text-anchor="middle" class="card-lbl">N</text>
+  </g>
+
+  <!-- MAHASISWA -->
+  <g transform="translate(30,86)" filter="url(#tShad)">
+    <rect width="240" height="146" rx="10" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.6"/>
+    <rect width="240" height="32" rx="10" fill="#1E40AF"/><rect y="18" width="240" height="14" fill="#1E40AF"/>
+    <text x="14" y="21" class="tbl-head">MAHASISWA</text>
+    <text x="14" y="52" class="col-key" fill="#D97706">PK</text><text x="40" y="52" class="col-name">NIM (varchar 20)</text>
+    <text x="40" y="72" class="col-name">nama_mahasiswa (NN)</text>
+    <text x="40" y="92" class="col-name">email (varchar 100)</text>
+    <text x="40" y="112" class="col-name">no_hp (varchar 25)</text>
+    <text x="40" y="132" class="col-name">program_studi (100)</text>
+  </g>
+
+  <!-- SKRIPSI -->
+  <g transform="translate(390,86)" filter="url(#tShad)">
+    <rect width="290" height="146" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+    <rect width="290" height="32" rx="10" fill="#0F766E"/><rect y="18" width="290" height="14" fill="#0F766E"/>
+    <text x="14" y="21" class="tbl-head">SKRIPSI</text>
+    <text x="14" y="52" class="col-key" fill="#D97706">PK</text><text x="42" y="52" class="col-name">id_skripsi (int AI)</text>
+    <text x="14" y="72" class="col-key" fill="#2563EB">FK</text><text x="42" y="72" class="col-name">NIM [UNIQUE, NN]</text>
+    <text x="42" y="92" class="col-name">judul (varchar 255, NN)</text>
+    <text x="42" y="112" class="col-name">tanggal_pengajuan (date)</text>
+    <text x="42" y="132" class="col-name">status (default 'Diajukan')</text>
+  </g>
+
+  <!-- HASIL_SKRIPSI -->
+  <g transform="translate(810,74)" filter="url(#tShad)">
+    <rect width="280" height="192" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+    <rect width="280" height="32" rx="10" fill="#D97706"/><rect y="18" width="280" height="14" fill="#D97706"/>
+    <text x="14" y="21" class="tbl-head">HASIL_SKRIPSI</text>
+    <text x="12" y="52" class="col-key" fill="#DC2626">PK,FK</text><text x="54" y="52" class="col-name">NIM (varchar 20)</text>
+    <text x="54" y="71" class="col-name">judul_akhir (255)</text>
+    <text x="54" y="90" class="col-name">abstrak (text)</text>
+    <text x="54" y="109" class="col-name">tanggal_selesai (date)</text>
+    <text x="54" y="128" class="col-name">nilai_akhir (0..100)</text>
+    <text x="54" y="147" class="col-name">status_kelulusan (50)</text>
+    <text x="54" y="166" class="col-name">file_skripsi (255)</text>
+    <text x="54" y="184" class="col-name">catatan_akhir (text)</text>
+  </g>
+
+  <!-- DOSEN -->
+  <g transform="translate(30,316)" filter="url(#tShad)">
+    <rect width="240" height="110" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+    <rect width="240" height="32" rx="10" fill="#4F46E5"/><rect y="18" width="240" height="14" fill="#4F46E5"/>
+    <text x="14" y="21" class="tbl-head">DOSEN</text>
+    <text x="14" y="54" class="col-key" fill="#D97706">PK</text><text x="40" y="54" class="col-name">NIDN (varchar 20)</text>
+    <text x="40" y="75" class="col-name">nama_dosen (100, NN)</text>
+    <text x="40" y="96" class="col-name">email (varchar 100)</text>
+  </g>
+
+  <!-- PEMBIMBING -->
+  <g transform="translate(390,275)" filter="url(#tShad)">
+    <rect width="290" height="132" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+    <rect width="290" height="32" rx="10" fill="#7C3AED"/><rect y="18" width="290" height="14" fill="#7C3AED"/>
+    <text x="14" y="21" class="tbl-head">PEMBIMBING</text>
+    <text x="14" y="54" class="col-key" fill="#D97706">PK</text><text x="42" y="54" class="col-name">id_pembimbing (int AI)</text>
+    <text x="14" y="74" class="col-key" fill="#2563EB">FK</text><text x="42" y="74" class="col-name">id_skripsi [UQ+NIDN/jenis]</text>
+    <text x="14" y="94" class="col-key" fill="#2563EB">FK</text><text x="42" y="94" class="col-name">NIDN (varchar 20)</text>
+    <text x="42" y="114" class="col-name">jenis_pembimbing (P1 / P2)</text>
+  </g>
+
+  <!-- BIMBINGAN -->
+  <g transform="translate(810,290)" filter="url(#tShad)">
+    <rect width="280" height="176" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+    <rect width="280" height="32" rx="10" fill="#0284C7"/><rect y="18" width="280" height="14" fill="#0284C7"/>
+    <text x="14" y="21" class="tbl-head">BIMBINGAN</text>
+    <text x="14" y="52" class="col-key" fill="#D97706">PK</text><text x="42" y="52" class="col-name">id_bimbingan (int AI)</text>
+    <text x="14" y="71" class="col-key" fill="#2563EB">FK</text><text x="42" y="71" class="col-name">id_skripsi (int, NN)</text>
+    <text x="14" y="90" class="col-key" fill="#2563EB">FK</text><text x="42" y="90" class="col-name">NIDN (varchar 20, NN)</text>
+    <text x="42" y="109" class="col-name">tanggal_bimbingan (date)</text>
+    <text x="42" y="128" class="col-name">topik (varchar 255)</text>
+    <text x="42" y="147" class="col-name">catatan (text)</text>
+    <text x="42" y="166" class="col-name">status (Selesai/Revisi/Batal)</text>
+  </g>
+
+  <!-- SIDANG -->
+  <g transform="translate(390,448)" filter="url(#tShad)">
+    <rect width="290" height="154" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+    <rect width="290" height="32" rx="10" fill="#059669"/><rect y="18" width="290" height="14" fill="#059669"/>
+    <text x="14" y="21" class="tbl-head">SIDANG</text>
+    <text x="14" y="52" class="col-key" fill="#D97706">PK</text><text x="42" y="52" class="col-name">id_sidang (int AI)</text>
+    <text x="14" y="70" class="col-key" fill="#2563EB">FK</text><text x="42" y="70" class="col-name">id_skripsi (int, NN)</text>
+    <text x="42" y="88" class="col-name">jenis_sidang (Prop/Hasil/Pend.)</text>
+    <text x="42" y="106" class="col-name">tanggal_sidang (date)</text>
+    <text x="42" y="124" class="col-name">ruang (varchar 50)</text>
+    <text x="42" y="142" class="col-name">hasil (varchar 100)</text>
+  </g>
+
+  <!-- PENGUJI -->
+  <g transform="translate(810,486)" filter="url(#tShad)">
+    <rect width="280" height="122" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+    <rect width="280" height="32" rx="10" fill="#E11D48"/><rect y="18" width="280" height="14" fill="#E11D48"/>
+    <text x="14" y="21" class="tbl-head">PENGUJI</text>
+    <text x="14" y="52" class="col-key" fill="#D97706">PK</text><text x="42" y="52" class="col-name">id_penguji (int AI)</text>
+    <text x="14" y="71" class="col-key" fill="#2563EB">FK</text><text x="42" y="71" class="col-name">id_sidang [UQ+NIDN]</text>
+    <text x="14" y="90" class="col-key" fill="#2563EB">FK</text><text x="42" y="90" class="col-name">NIDN (varchar 20)</text>
+    <text x="42" y="109" class="col-name">peran_penguji (Ketua/P1/P2)</text>
+  </g>
+</svg>

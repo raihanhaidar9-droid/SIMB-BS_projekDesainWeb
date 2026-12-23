@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="shieldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F2C59"/>
+      <stop offset="60%" stop-color="#1E56A0"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#D4A017"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="60%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#071630" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <path d="M60 6 L108 22 V56 C108 86 85 104 60 114 C35 104 12 86 12 56 V22 Z" fill="url(#goldBorder)"/>
+    <path d="M60 12 L102 26 V55 C102 82 81 98 60 107 C39 98 18 82 18 55 V26 Z" fill="url(#shieldBg)"/>
+  </g>
+  <!-- Open book & flame representing UPGRIS informatics -->
+  <path d="M60 28 C66 38 74 44 68 56 C66 60 62 62 60 62 C58 62 54 60 52 56 C46 44 54 38 60 28 Z" fill="url(#flameGrad)"/>
+  <path d="M60 39 C63 45 66 48 63 54 C62 56 61 57 60 57 C59 57 58 56 57 54 C54 48 57 45 60 39 Z" fill="#FEF08A"/>
+  <!-- Wings / Book pages -->
+  <path d="M27 52 C38 48 48 52 58 64 L58 84 C47 75 37 73 27 76 Z" fill="#FFFFFF" fill-opacity="0.94"/>
+  <path d="M93 52 C82 48 72 52 62 64 L62 84 C73 75 83 73 93 76 Z" fill="#FEF3C7" fill-opacity="0.96"/>
+  <path d="M31 58 L52 64 M31 65 L52 70 M68 64 L89 58 M68 70 L89 65" stroke="#1E56A0" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+  <!-- Graduation tassel & gold arc -->
+  <rect x="44" y="88" width="32" height="6" rx="3" fill="url(#goldBorder)"/>
+  <text x="60" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#FEF08A" letter-spacing="1.2">SIM-BS</text>
+</svg>

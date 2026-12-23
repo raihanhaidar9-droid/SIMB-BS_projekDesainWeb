@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIM-BS — Sistem Informasi Bimbingan Skripsi Mahasiswa Universitas PGRI Semarang (Proyek Akhir Desain Web &amp; Sistem Basis Data)">
+  <title>SIM-BS — Sistem Informasi Bimbingan Skripsi Mahasiswa | UPGRIS</title>
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR DESKTOP ==================== -->
+    <aside class="sidebar no-print" id="desktopSidebar" aria-label="Navigasi Utama">
+      <a href="#beranda" class="sidebar-brand" data-nav="beranda">
+        <img src="assets/img/logo-simbs.svg" alt="Logo SIM-BS UPGRIS">
+        <div class="brand-text">
+          <div class="brand-title">SIM-BS</div>
+          <div class="brand-subtitle">UPGRIS • Informatika</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Menu Modul">
+        <div class="sidebar-section-label">Utama</div>
+        <button type="button" class="sidebar-link active" data-nav="beranda">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span class="link-label">Beranda</span>
+        </button>
+
+        <div class="sidebar-section-label">Kelola Data</div>
+        <button type="button" class="sidebar-link" data-nav="master">
+          <i class="bi bi-people-fill"></i>
+          <span class="link-label">Data Master</span>
+          <span class="badge rounded-pill bg-info text-dark ms-auto sidebar-badge" id="badgeMasterCount">9</span>
+        </button>
+        <button type="button" class="sidebar-link" data-nav="transaksi">
+          <i class="bi bi-journal-richtext"></i>
+          <span class="link-label">Data Transaksi</span>
+          <span class="badge rounded-pill bg-warning text-dark ms-auto sidebar-badge" id="badgeTransaksiCount">4</span>
+        </button>
+        <button type="button" class="sidebar-link" data-nav="formulir">
+          <i class="bi bi-ui-checks-grid"></i>
+          <span class="link-label">Formulir Input</span>
+        </button>
+
+        <div class="sidebar-section-label">Analitik &amp; Info</div>
+        <button type="button" class="sidebar-link" data-nav="laporan">
+          <i class="bi bi-bar-chart-line-fill"></i>
+          <span class="link-label">Laporan &amp; Info</span>
+        </button>
+        <button type="button" class="sidebar-link" data-nav="tentang">
+          <i class="bi bi-diagram-3-fill"></i>
+          <span class="link-label">Info Sistem &amp; ERD</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="team-chip d-flex align-items-center gap-2">
+          <img src="assets/img/avatar-mhs-25670041.svg" alt="Avatar Kelompok" class="avatar-sm" style="width:36px;height:36px;">
+          <div class="team-chip-details overflow-hidden">
+            <div class="fw-bold text-truncate text-white">Muhibat &amp; Raihan</div>
+            <div class="text-truncate" style="font-size:0.68rem;color:#93C5FD;">TA 2025/2026 • SBD &amp; Web</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== OFFCANVAS MOBILE ==================== -->
+    <div class="offcanvas offcanvas-start text-white no-print" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel" style="background:linear-gradient(180deg,#071630 0%,#0F2C59 50%,#1E3A8A 100%); width:275px;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-10">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/img/logo-simbs.svg" alt="Logo SIM-BS" width="40" height="40">
+          <div>
+            <h5 class="offcanvas-title fw-bold mb-0" id="mobileSidebarLabel">SIM-BS</h5>
+            <small class="text-info">UPGRIS • Informatika</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup Menu"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <nav class="d-grid gap-1" aria-label="Menu Mobile">
+          <button type="button" class="sidebar-link active" data-nav="beranda" data-bs-dismiss="offcanvas">
+            <i class="bi bi-grid-1x2-fill"></i><span>Beranda</span>
+          </button>
+          <button type="button" class="sidebar-link" data-nav="master" data-bs-dismiss="offcanvas">
+            <i class="bi bi-people-fill"></i><span>Data Master</span>
+          </button>
+          <button type="button" class="sidebar-link" data-nav="transaksi" data-bs-dismiss="offcanvas">
+            <i class="bi bi-journal-richtext"></i><span>Data Transaksi</span>
+          </button>
+          <button type="button" class="sidebar-link" data-nav="formulir" data-bs-dismiss="offcanvas">
+            <i class="bi bi-ui-checks-grid"></i><span>Formulir Input</span>
+          </button>
+          <button type="button" class="sidebar-link" data-nav="laporan" data-bs-dismiss="offcanvas">
+            <i class="bi bi-bar-chart-line-fill"></i><span>Laporan &amp; Info</span>
+          </button>
+          <button type="button" class="sidebar-link" data-nav="tentang" data-bs-dismiss="offcanvas">
+            <i class="bi bi-diagram-3-fill"></i><span>Info Sistem &amp; ERD</span>
+          </button>
+        </nav>
+        <div class="mt-auto pt-3 border-top border-light border-opacity-10 small text-light text-opacity-75">
+          <strong>Muhibat Yazid</strong> (25670041)<br>
+          <strong>Raihan Haidar Hamid</strong> (25670058)
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+    <div class="main-wrapper" id="mainWrapper">
+      <!-- TOPBAR -->
+      <header class="topbar no-print">
+        <div class="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
+          <!-- Tombol Mobile Drawer -->
+          <button class="topbar-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <!-- Tombol Collapse Desktop -->
+          <button class="topbar-icon-btn d-none d-lg-inline-flex" type="button" id="btnToggleSidebar" title="Ciutkan / Perluas Sidebar" aria-label="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset fs-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="fw-bold text-truncate" id="topbarTitle" style="font-size:1.04rem;">Beranda Utama</div>
+            <div class="small text-muted text-truncate d-none d-sm-block" id="topbarSubtitle">Sistem Informasi Bimbingan Skripsi Mahasiswa • UPGRIS</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Status Penyimpanan -->
+          <span class="badge badge-soft-success rounded-pill px-3 py-2 d-none d-md-inline-flex align-items-center gap-1" title="Data tersimpan otomatis di browser (localStorage)">
+            <i class="bi bi-database-check"></i> Simulasi Aktif
+          </span>
+
+          <!-- Notification Bell -->
+          <div class="dropdown">
+            <button class="topbar-icon-btn" type="button" id="btnNotifications" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi Tugas &amp; Revisi" aria-label="Notifikasi">
+              <i class="bi bi-bell-fill"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notifCountBadge" style="font-size:0.65rem;">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-0" style="width:320px; overflow:hidden;" aria-labelledby="btnNotifications">
+              <div class="px-3 py-2 text-white fw-bold d-flex justify-content-between align-items-center" style="background:linear-gradient(90deg,#0F2C59,#1E56A0);">
+                <span><i class="bi bi-bell me-1"></i> Pusat Notifikasi</span>
+                <span class="badge bg-warning text-dark" id="notifHeaderCount">0</span>
+              </div>
+              <div id="notifListBody" class="p-2" style="max-height:280px; overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button class="topbar-icon-btn" type="button" id="btnThemeToggle" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+          </button>
+
+          <!-- Reset Data Cepat -->
+          <button class="topbar-icon-btn text-danger" type="button" id="btnTopReset" title="Reset Data ke Awal" aria-label="Reset Data ke Awal">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN VIEWS -->
+      <main class="page-content">
+        <!-- Kop Resmi Khusus Mode Cetak -->
+        <div class="print-only-header">
+          <div class="d-flex align-items-center gap-3">
+            <img src="assets/img/logo-simbs.svg" alt="Logo" width="60" height="60">
+            <div>
+              <h3 class="fw-bold mb-0" style="color:#0F2C59;">SIM-BS — Laporan Sistem Bimbingan Skripsi Mahasiswa</h3>
+              <div class="small">Program Studi Informatika, Fakultas Teknik dan Informatika — Universitas PGRI Semarang (UPGRIS)</div>
+              <div class="small text-muted">Tahun Akademik 2025/2026 | Dicetak pada: <span id="printTimestamp"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1: BERANDA ==================== -->
+        <section id="view-beranda" class="view-section active" aria-label="Beranda">
+          <!-- Hero Full-Color & Full-Image -->
+          <article class="hero-banner mb-4">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7 position-relative" style="z-index:2;">
+                <span class="hero-badge">
+                  <i class="bi bi-mortarboard-fill"></i>
+                  UPGRIS • Informatika • TA 2025/2026
+                </span>
+                <h1 class="hero-title">Kelola Bimbingan Skripsi<br>Lebih <span style="color:#FDE047;">Cepat, Visual,</span> &amp; Terstruktur</h1>
+                <p class="mb-4 text-white text-opacity-90" style="max-width:560px;">
+                  Portal dashboard <strong>SIM-BS</strong> mengintegrasikan <strong>8 tabel relasional</strong> (normalisasi 3NF) mulai dari pengajuan judul, penugasan pembimbing, catatan revisi, jadwal sidang &amp; penguji, hingga arsip kelulusan akhir dalam satu aplikasi interaktif.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-gold btn-lg rounded-pill px-4 fs-6" data-goto-form="tab-form-skripsi">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Ajukan Skripsi
+                  </button>
+                  <button type="button" class="btn btn-light btn-lg rounded-pill px-4 fs-6 fw-bold text-primary" data-goto-form="tab-form-bimbingan">
+                    <i class="bi bi-chat-square-text-fill me-1"></i> Catat Bimbingan
+                  </button>
+                  <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4 fs-6 fw-semibold" data-nav="laporan">
+                    <i class="bi bi-graph-up-arrow me-1"></i> Lihat Laporan
+                  </button>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-4 small text-white text-opacity-85">
+                  <span><i class="bi bi-clock-fill text-warning me-1"></i><span id="liveClock">-</span></span>
+                  <span><i class="bi bi-person-badge-fill text-info me-1"></i>Dosen SBD: Nur Latifah D.M.S., M.Kom</span>
+                </div>
+              </div>
+              <div class="col-lg-5 hero-img-wrap">
+                <img src="assets/img/hero-banner.svg" alt="Ilustrasi Dashboard Bimbingan Skripsi SIM-BS" class="img-fluid">
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 Kartu KPI Bergradasi -->
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4" id="kpiGrid">
+            <div class="col">
+              <div class="kpi-card kpi-blue">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="kpi-icon-box"><i class="bi bi-mortarboard-fill"></i></div>
+                  <span class="badge bg-white bg-opacity-25 rounded-pill">Master</span>
+                </div>
+                <div class="kpi-value" id="kpiTotalMhs">0</div>
+                <div class="kpi-label">Total Mahasiswa</div>
+                <div class="kpi-sub">Mahasiswa aktif terdata</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="kpi-card kpi-purple">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="kpi-icon-box"><i class="bi bi-person-workspace"></i></div>
+                  <span class="badge bg-white bg-opacity-25 rounded-pill">Master</span>
+                </div>
+                <div class="kpi-value" id="kpiTotalDosen">0</div>
+                <div class="kpi-label">Total Dosen</div>
+                <div class="kpi-sub">Pembimbing &amp; penguji</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="kpi-card kpi-teal">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="kpi-icon-box"><i class="bi bi-book-half"></i></div>
+                  <span class="badge bg-white bg-opacity-25 rounded-pill" id="kpiSkripsiSelesaiBadge">0 Selesai</span>
+                </div>
+                <div class="kpi-value" id="kpiTotalSkripsi">0</div>
+                <div class="kpi-label">Total Skripsi</div>
+                <div class="kpi-sub">Judul terdaftar aktif</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="kpi-card kpi-amber">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="kpi-icon-box"><i class="bi bi-chat-dots-fill"></i></div>
+                  <span class="badge bg-white bg-opacity-25 rounded-pill" id="kpiRevisiBadge">0 Revisi</span>
+                </div>
+                <div class="kpi-value" id="kpiTotalBimbingan">0</div>
+                <div class="kpi-label">Sesi Bimbingan</div>
+                <div class="kpi-sub">Riwayat konsultasi tercatat</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="kpi-card kpi-rose">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="kpi-icon-box"><i class="bi bi-trophy-fill"></i></div>
+                  <span class="badge bg-white bg-opacity-25 rounded-pill" id="kpiGradeAvgBadge">Grade -</span>
+                </div>
+                <div class="kpi-value" id="kpiAvgNilai">0.00</div>
+                <div class="kpi-label">Rata-rata Nilai Akhir</div>
+                <div class="kpi-sub" id="kpiHasilCountSub">0 mahasiswa lulus</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Galeri Visual Full-Image: Alur Bimbingan Skripsi (Klik -> Navigasi!) -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-0"><i class="bi bi-images text-primary me-2"></i>Alur Visual Bimbingan Skripsi</h2>
+              <small class="text-muted">Klik salah satu kartu ilustrasi untuk langsung membuka modul terkait</small>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+            <div class="col">
+              <article class="gallery-card" data-goto-transaksi="tab-skripsi">
+                <div class="gallery-img-frame">
+                  <img src="assets/img/gallery-kampus.svg" alt="Ilustrasi Tahap 1 Pengajuan Judul Skripsi">
+                </div>
+                <div class="p-3">
+                  <span class="badge badge-soft-info rounded-pill mb-2">Tahap 1</span>
+                  <h3 class="h6 fw-bold mb-1">Pengajuan Judul &amp; Pembimbing</h3>
+                  <p class="small text-muted mb-0">Ajukan topik skripsi unik dan tetapkan Pembimbing 1 &amp; Pembimbing 2.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="gallery-card" data-goto-transaksi="tab-bimbingan">
+                <div class="gallery-img-frame">
+                  <img src="assets/img/gallery-bimbingan.svg" alt="Ilustrasi Tahap 2 Sesi Bimbingan">
+                </div>
+                <div class="p-3">
+                  <span class="badge badge-soft-purple rounded-pill mb-2">Tahap 2</span>
+                  <h3 class="h6 fw-bold mb-1">Riwayat Konsultasi &amp; Revisi</h3>
+                  <p class="small text-muted mb-0">Pantau topik per bab, catatan dosen pembimbing, dan status revisi.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="gallery-card" data-goto-transaksi="tab-sidang">
+                <div class="gallery-img-frame">
+                  <img src="assets/img/gallery-sidang.svg" alt="Ilustrasi Tahap 3 Jadwal Sidang &amp; Penguji">
+                </div>
+                <div class="p-3">
+                  <span class="badge badge-soft-success rounded-pill mb-2">Tahap 3</span>
+                  <h3 class="h6 fw-bold mb-1">Jadwal Sidang &amp; Tim Penguji</h3>
+                  <p class="small text-muted mb-0">Atur Proposal, Hasil, Pendadaran beserta Ketua Penguji &amp; Penguji 1–2.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="gallery-card" data-goto-transaksi="tab-hasil">
+                <div class="gallery-img-frame">
+                  <img src="assets/img/gallery-wisuda.svg" alt="Ilustrasi Tahap 4 Kelulusan &amp; Arsip Akhir">
+                </div>
+                <div class="p-3">
+                  <span class="badge badge-soft-warning rounded-pill mb-2">Tahap 4</span>
+                  <h3 class="h6 fw-bold mb-1">Hasil Akhir &amp; Arsip PDF</h3>
+                  <p class="small text-muted mb-0">Rekap nilai akhir, konversi grade otomatis A–D, abstrak, dan dokumen.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 2 Grafik Ringkas Chart.js -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <div>
+                    <h3 class="h6 fw-bold mb-0"><i class="bi bi-pie-chart-fill text-warning me-2"></i>Distribusi Status Skripsi</h3>
+                    <small class="text-muted">Diajukan vs Bimbingan vs Selesai</small>
+                  </div>
+                  <span class="badge badge-soft-info rounded-pill">Real-Time</span>
+                </div>
+                <div class="p-3">
+                  <div class="chart-box"><canvas id="chartStatusSkripsi"></canvas></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <div>
+                    <h3 class="h6 fw-bold mb-0"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Mahasiswa per Program Studi</h3>
+                    <small class="text-muted">Distribusi data master mahasiswa aktif</small>
+                  </div>
+                  <span class="badge badge-soft-purple rounded-pill">Chart.js</span>
+                </div>
+                <div class="p-3">
+                  <div class="chart-box"><canvas id="chartProdiMhs"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat: Bimbingan Terbaru & Jadwal Sidang -->
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-clock-history text-teal me-2"></i>3 Riwayat Bimbingan Terbaru</h3>
+                  <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" data-goto-transaksi="tab-bimbingan">Lihat Semua</button>
+                </div>
+                <div class="p-3" id="berandaRecentBimbingan"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-calendar-event-fill text-danger me-2"></i>Sidang Terjadwal Terbaru</h3>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill" data-goto-transaksi="tab-sidang">Kelola Sidang</button>
+                </div>
+                <div class="p-3" id="berandaRecentSidang"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: DATA MASTER ==================== -->
+        <section id="view-master" class="view-section" aria-label="Data Master">
+          <div class="module-banner">
+            <img src="assets/img/banner-master.svg" alt="Banner Data Master" class="module-banner-bg">
+            <div class="module-banner-overlay d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <span class="badge bg-warning text-dark rounded-pill mb-2"><i class="bi bi-database-fill me-1"></i>Entitas Induk</span>
+                <h1 class="h3 fw-bold mb-1">Data Master Mahasiswa &amp; Dosen</h1>
+                <p class="mb-0 small text-white text-opacity-90">Kelola data tabel <code>MAHASISWA</code> dan <code>DOSEN</code> lengkap dengan mode Tabel / Kartu Profil bergambar.</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-gold rounded-pill px-3" data-goto-form="tab-form-master">
+                  <i class="bi bi-person-plus-fill me-1"></i> Tambah Data
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <ul class="nav nav-pills nav-pills-custom gap-2 mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-master-mhs-btn" data-bs-toggle="pill" data-bs-target="#tab-master-mhs" type="button" role="tab">
+                <i class="bi bi-mortarboard-fill"></i> Mahasiswa <span class="badge bg-light text-dark ms-1" id="countTabMhs">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-master-dsn-btn" data-bs-toggle="pill" data-bs-target="#tab-master-dsn" type="button" role="tab">
+                <i class="bi bi-person-workspace"></i> Dosen <span class="badge bg-light text-dark ms-1" id="countTabDosen">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Subtab Mahasiswa -->
+            <div class="tab-pane fade show active" id="tab-master-mhs" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div class="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
+                    <div class="input-group" style="max-width:280px;">
+                      <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control" id="searchMhs" placeholder="Cari NIM, nama, email...">
+                    </div>
+                    <select class="form-select" id="filterProdiMhs" style="max-width:210px;">
+                      <option value="">Semua Program Studi</option>
+                    </select>
+                  </div>
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Pilih Tampilan Mahasiswa">
+                      <button type="button" class="btn btn-outline-primary active" id="btnMhsViewTable" title="Tampilan Tabel"><i class="bi bi-table"></i></button>
+                      <button type="button" class="btn btn-outline-primary" id="btnMhsViewCard" title="Tampilan Kartu Profil"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportMhsCsv">
+                      <i class="bi bi-download me-1"></i>CSV
+                    </button>
+                  </div>
+                </div>
+                <div id="mhsTableWrap" class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort-table="mhs" data-sort-col="NIM">NIM <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                        <th class="sortable" data-sort-table="mhs" data-sort-col="nama_mahasiswa">Mahasiswa <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                        <th>Email &amp; No. HP</th>
+                        <th class="sortable" data-sort-table="mhs" data-sort-col="program_studi">Program Studi <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                        <th>Status Skripsi</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyMahasiswa"></tbody>
+                  </table>
+                </div>
+                <div id="mhsCardWrap" class="p-3 d-none">
+                  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3" id="cardsMahasiswa"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab Dosen -->
+            <div class="tab-pane fade" id="tab-master-dsn" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div class="input-group" style="max-width:320px;">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchDosen" placeholder="Cari NIDN, nama dosen, email...">
+                  </div>
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Pilih Tampilan Dosen">
+                      <button type="button" class="btn btn-outline-primary active" id="btnDsnViewTable" title="Tampilan Tabel"><i class="bi bi-table"></i></button>
+                      <button type="button" class="btn btn-outline-primary" id="btnDsnViewCard" title="Tampilan Kartu Profil"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportDsnCsv">
+                      <i class="bi bi-download me-1"></i>CSV
+                    </button>
+                  </div>
+                </div>
+                <div id="dsnTableWrap" class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort-table="dsn" data-sort-col="NIDN">NIDN <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                        <th class="sortable" data-sort-table="dsn" data-sort-col="nama_dosen">Nama Dosen <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                        <th>Email</th>
+                        <th class="text-center">Membimbing</th>
+                        <th class="text-center">Menguji</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyDosen"></tbody>
+                  </table>
+                </div>
+                <div id="dsnCardWrap" class="p-3 d-none">
+                  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" id="cardsDosen"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: DATA TRANSAKSI ==================== -->
+        <section id="view-transaksi" class="view-section" aria-label="Data Transaksi">
+          <div class="module-banner">
+            <img src="assets/img/banner-transaksi.svg" alt="Banner Data Transaksi" class="module-banner-bg">
+            <div class="module-banner-overlay d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <span class="badge bg-info text-dark rounded-pill mb-2"><i class="bi bi-layers-fill me-1"></i>6 Tabel Relasional</span>
+                <h1 class="h3 fw-bold mb-1">Data Transaksi Skripsi, Bimbingan &amp; Sidang</h1>
+                <p class="mb-0 small text-white text-opacity-90">Kelola <code>SKRIPSI</code>, <code>PEMBIMBING</code>, <code>BIMBINGAN</code>, <code>SIDANG</code>, <code>PENGUJI</code>, dan <code>HASIL_SKRIPSI</code> terintegrasi.</p>
+              </div>
+              <button type="button" class="btn btn-gold rounded-pill px-3" data-goto-form="tab-form-skripsi">
+                <i class="bi bi-plus-lg me-1"></i> Input Transaksi
+              </button>
+            </div>
+          </div>
+
+          <ul class="nav nav-pills nav-pills-custom gap-2 mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-skripsi-btn" data-bs-toggle="pill" data-bs-target="#tab-skripsi" type="button" role="tab">
+                <i class="bi bi-book-half"></i> Skripsi &amp; Pembimbing <span class="badge bg-light text-dark ms-1" id="countTabSkripsi">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-bimbingan-btn" data-bs-toggle="pill" data-bs-target="#tab-bimbingan" type="button" role="tab">
+                <i class="bi bi-chat-square-text-fill"></i> Riwayat Bimbingan <span class="badge bg-light text-dark ms-1" id="countTabBimbingan">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-sidang-btn" data-bs-toggle="pill" data-bs-target="#tab-sidang" type="button" role="tab">
+                <i class="bi bi-calendar-check-fill"></i> Jadwal Sidang &amp; Penguji <span class="badge bg-light text-dark ms-1" id="countTabSidang">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-hasil-btn" data-bs-toggle="pill" data-bs-target="#tab-hasil" type="button" role="tab">
+                <i class="bi bi-award-fill"></i> Hasil Akhir <span class="badge bg-light text-dark ms-1" id="countTabHasil">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Subtab Skripsi & Pembimbing -->
+            <div class="tab-pane fade show active" id="tab-skripsi" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div class="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
+                    <div class="input-group" style="max-width:250px;">
+                      <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control" id="searchSkripsi" placeholder="Cari judul, NIM, pembimbing...">
+                    </div>
+                    <select class="form-select" id="filterStatusSkripsi" style="max-width:165px;">
+                      <option value="">Semua Status</option>
+                      <option value="Diajukan">Diajukan</option>
+                      <option value="Bimbingan">Bimbingan</option>
+                      <option value="Selesai">Selesai</option>
+                    </select>
+                    <input type="date" class="form-control" id="filterSkripsiStart" title="Tanggal Pengajuan Mulai" style="max-width:155px;">
+                    <span class="small text-muted">s/d</span>
+                    <input type="date" class="form-control" id="filterSkripsiEnd" title="Tanggal Pengajuan Akhir" style="max-width:155px;">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnResetFilterSkripsi" title="Reset Filter"><i class="bi bi-x-circle"></i></button>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportSkripsiCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort-table="skripsi" data-sort-col="id_skripsi">ID</th>
+                        <th class="sortable" data-sort-table="skripsi" data-sort-col="nama_mahasiswa">Mahasiswa</th>
+                        <th>Judul Skripsi &amp; Progres</th>
+                        <th>Pembimbing 1 &amp; 2</th>
+                        <th class="sortable" data-sort-table="skripsi" data-sort-col="tanggal_pengajuan">Pengajuan</th>
+                        <th>Status</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodySkripsi"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab Riwayat Bimbingan -->
+            <div class="tab-pane fade" id="tab-bimbingan" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div class="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
+                    <div class="input-group" style="max-width:240px;">
+                      <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control" id="searchBimbingan" placeholder="Cari topik, mahasiswa, dosen...">
+                    </div>
+                    <select class="form-select" id="filterStatusBimbingan" style="max-width:160px;">
+                      <option value="">Semua Status</option>
+                      <option value="Selesai">Selesai</option>
+                      <option value="Revisi">Revisi</option>
+                      <option value="Dibatalkan">Dibatalkan</option>
+                    </select>
+                    <input type="date" class="form-control" id="filterBimbinganStart" title="Dari Tanggal Bimbingan" style="max-width:155px;">
+                    <span class="small text-muted">s/d</span>
+                    <input type="date" class="form-control" id="filterBimbinganEnd" title="Sampai Tanggal Bimbingan" style="max-width:155px;">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnResetFilterBimbingan" title="Reset Filter"><i class="bi bi-x-circle"></i></button>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportBimbinganCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort-table="bimbingan" data-sort-col="id_bimbingan">ID</th>
+                        <th class="sortable" data-sort-table="bimbingan" data-sort-col="tanggal_bimbingan">Tanggal</th>
+                        <th>Mahasiswa</th>
+                        <th>Dosen Pembimbing</th>
+                        <th>Topik &amp; Catatan</th>
+                        <th>Status</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyBimbingan"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab Jadwal Sidang & Penguji -->
+            <div class="tab-pane fade" id="tab-sidang" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div class="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
+                    <div class="input-group" style="max-width:250px;">
+                      <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control" id="searchSidang" placeholder="Cari mahasiswa, ruang, penguji...">
+                    </div>
+                    <select class="form-select" id="filterJenisSidang" style="max-width:180px;">
+                      <option value="">Semua Jenis Sidang</option>
+                      <option value="Proposal">Proposal</option>
+                      <option value="Hasil">Hasil</option>
+                      <option value="Pendadaran">Pendadaran</option>
+                    </select>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportSidangCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Mahasiswa &amp; Judul</th>
+                        <th>Jenis</th>
+                        <th class="sortable" data-sort-table="sidang" data-sort-col="tanggal_sidang">Tanggal &amp; Ruang</th>
+                        <th>Tim Penguji</th>
+                        <th>Hasil</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodySidang"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtab Hasil Akhir Skripsi -->
+            <div class="tab-pane fade" id="tab-hasil" role="tabpanel">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <div>
+                    <h3 class="h6 fw-bold mb-0"><i class="bi bi-trophy-fill text-warning me-2"></i>Arsip Hasil Akhir Skripsi &amp; Grade Otomatis</h3>
+                    <small class="text-muted">Relasi 1:0..1 per mahasiswa • Skala Grade: ≥85 (A), ≥70 (B), ≥55 (C), &lt;55 (D)</small>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill" id="btnExportHasilCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th>Mahasiswa</th>
+                        <th>Judul Akhir &amp; Abstrak</th>
+                        <th>Tanggal Selesai</th>
+                        <th class="text-center">Nilai &amp; Grade</th>
+                        <th>Status &amp; Berkas PDF</th>
+                        <th class="text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyHasil"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: FORMULIR INPUT TERPADU ==================== -->
+        <section id="view-formulir" class="view-section" aria-label="Formulir Input">
+          <div class="module-banner">
+            <img src="assets/img/banner-formulir.svg" alt="Banner Formulir" class="module-banner-bg">
+            <div class="module-banner-overlay">
+              <span class="badge bg-warning text-dark rounded-pill mb-2"><i class="bi bi-shield-check me-1"></i>Validasi Integritas Relasional</span>
+              <h1 class="h3 fw-bold mb-1">Formulir Input Data Terpadu</h1>
+              <p class="mb-0 small text-white text-opacity-90">Semua formulir dilengkapi validasi Bootstrap 5, cek keunikan PK/UNIQUE, dan pembaruan instan ke seluruh tabel &amp; grafik.</p>
+            </div>
+          </div>
+
+          <ul class="nav nav-pills nav-pills-custom gap-2 mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-form-master-btn" data-bs-toggle="pill" data-bs-target="#tab-form-master" type="button" role="tab">
+                <i class="bi bi-person-plus-fill"></i> Mahasiswa &amp; Dosen
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-form-skripsi-btn" data-bs-toggle="pill" data-bs-target="#tab-form-skripsi" type="button" role="tab">
+                <i class="bi bi-journal-plus"></i> Ajukan Skripsi
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-form-bimbingan-btn" data-bs-toggle="pill" data-bs-target="#tab-form-bimbingan" type="button" role="tab">
+                <i class="bi bi-chat-dots-fill"></i> Catat Bimbingan
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-form-sidang-btn" data-bs-toggle="pill" data-bs-target="#tab-form-sidang" type="button" role="tab">
+                <i class="bi bi-calendar-plus-fill"></i> Jadwalkan Sidang
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-form-hasil-btn" data-bs-toggle="pill" data-bs-target="#tab-form-hasil" type="button" role="tab">
+                <i class="bi bi-award-fill"></i> Hasil Akhir
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">1111
+            <!-- Form Tab 1: Tambah Mahasiswa & Dosen -->
+            <div class="tab-pane fade show active" id="tab-form-master" role="tabpanel">
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <div class="app-card p-4 h-100">
+                    <h3 class="h6 fw-bold mb-3 text-primary"><i class="bi bi-mortarboard-fill me-2"></i>Tambah Data Mahasiswa Baru</h3>
+                    <form id="formAddMahasiswa" class="needs-validation" novalidate>
+                      <div class="mb-3">
+                        <label for="mhsNim" class="form-label fw-semibold">NIM <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="mhsNim" placeholder="Contoh: 25670099" required pattern="[0-9A-Za-z]{6,20}">
+                        <div class="invalid-feedback">Masukkan NIM unik (6–20 karakter alfanumerik).</div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="mhsNama" class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="mhsNama" placeholder="Contoh: Dina Wulandari" required>
+                        <div class="invalid-feedback">Nama mahasiswa wajib diisi.</div>
+                      </div>
+                      <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                          <label for="mhsEmail" class="form-label fw-semibold">Email</label>
+                          <input type="email" class="form-control" id="mhsEmail" placeholder="nama@mail.com">
+                          <div class="invalid-feedback">Format email tidak valid.</div>
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="mhsHp" class="form-label fw-semibold">No. HP</label>
+                          <input type="tel" class="form-control" id="mhsHp" placeholder="0812xxxxxxxx" pattern="[0-9+\-\s]{8,25}">
+                          <div class="invalid-feedback">Masukkan nomor HP yang valid.</div>
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="mhsProdi" class="form-label fw-semibold">Program Studi <span class="text-danger">*</span></label>
+                        <select class="form-select" id="mhsProdi" required>
+                          <option value="Informatika">Informatika</option>
+                          <option value="Sistem Informasi">Sistem Informasi</option>
+                          <option value="Teknik Elektro">Teknik Elektro</option>
+                          <option value="Teknik Sipil">Teknik Sipil</option>
+                        </select>
+                      </div>
+                      <button type="submit" class="btn btn-navy w-100 rounded-pill"><i class="bi bi-check-circle me-1"></i> Simpan Mahasiswa</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="app-card p-4 h-100">
+                    <h3 class="h6 fw-bold mb-3 text-purple" style="color:#6D28D9;"><i class="bi bi-person-workspace me-2"></i>Tambah Data Dosen Baru</h3>
+                    <form id="formAddDosen" class="needs-validation" novalidate>
+                      <div class="mb-3">
+                        <label for="dsnNidn" class="form-label fw-semibold">NIDN <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="dsnNidn" placeholder="Contoh: 0606068006" required pattern="[0-9A-Za-z]{6,20}">
+                        <div class="invalid-feedback">Masukkan NIDN unik (6–20 karakter alfanumerik).</div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="dsnNama" class="form-label fw-semibold">Nama Lengkap &amp; Gelar <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="dsnNama" placeholder="Contoh: Dr. Budi Raharjo, M.Kom" required>
+                        <div class="invalid-feedback">Nama dosen wajib diisi.</div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="dsnEmail" class="form-label fw-semibold">Email Dosen</label>
+                        <input type="email" class="form-control" id="dsnEmail" placeholder="dosen@dosen.mail.com">
+                        <div class="invalid-feedback">Format email tidak valid.</div>
+                      </div>
+                      <div class="alert alert-info small rounded-3 py-2 mb-3">
+                        <i class="bi bi-info-circle-fill me-1"></i> Dosen yang ditambahkan langsung dapat dipilih sebagai Pembimbing 1/2 maupun Penguji.
+                      </div>
+                      <button type="submit" class="btn btn-gold w-100 rounded-pill"><i class="bi bi-check-circle me-1"></i> Simpan Dosen</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Tab 2: Pengajuan Skripsi Baru -->
+            <div class="tab-pane fade" id="tab-form-skripsi" role="tabpanel">
+              <div class="app-card p-4">
+                <h3 class="h6 fw-bold mb-3 text-success"><i class="bi bi-journal-plus me-2"></i>Form Pengajuan Judul Skripsi Baru</h3>
+                <div id="alertNoEligibleMhs" class="alert alert-warning rounded-4 d-none">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                      <strong>Semua mahasiswa aktif sudah memiliki pengajuan skripsi</strong> (aturan <code>UNIQUE NIM</code> — relasi 1:0..1).
+                    </div>
+                    <button type="button" class="btn btn-sm btn-dark rounded-pill" id="btnShortcutAddMhs">
+                      <i class="bi bi-person-plus-fill me-1"></i> Tambah Mahasiswa Baru Dulu
+                    </button>
+                  </div>
+                </div>
+                <form id="formAddSkripsi" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="skpNim" class="form-label fw-semibold">Mahasiswa (Belum Punya Skripsi) <span class="text-danger">*</span></label>
+                      <select class="form-select" id="skpNim" required></select>
+                      <div class="invalid-feedback">Pilih mahasiswa yang belum memiliki skripsi.</div>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="skpTanggal" class="form-label fw-semibold">Tanggal Pengajuan <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" id="skpTanggal" required>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="skpStatus" class="form-label fw-semibold">Status Awal</label>
+                      <select class="form-select" id="skpStatus">
+                        <option value="Diajukan" selected>Diajukan</option>
+                        <option value="Bimbingan">Bimbingan</option>
+                        <option value="Selesai">Selesai</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="skpJudul" class="form-label fw-semibold">Judul Skripsi <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="skpJudul" placeholder="Masukkan judul lengkap skripsi..." maxlength="255" required>
+                      <div class="invalid-feedback">Judul skripsi wajib diisi (maks 255 karakter).</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="skpPemb1" class="form-label fw-semibold">Pembimbing 1 (Opsional saat Pengajuan)</label>
+                      <select class="form-select" id="skpPemb1"></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="skpPemb2" class="form-label fw-semibold">Pembimbing 2 (Harus Berbeda dari P1)</label>
+                      <select class="form-select" id="skpPemb2"></select>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-navy rounded-pill px-4" id="btnSubmitSkripsi">
+                        <i class="bi bi-send-check-fill me-1"></i> Ajukan Skripsi
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Form Tab 3: Catat Sesi Bimbingan -->
+            <div class="tab-pane fade" id="tab-form-bimbingan" role="tabpanel">
+              <div class="app-card p-4">
+                <h3 class="h6 fw-bold mb-3 text-primary"><i class="bi bi-chat-dots-fill me-2"></i>Form Pencatatan Sesi Bimbingan</h3>
+                <form id="formAddBimbingan" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="bimbSkripsi" class="form-label fw-semibold">Skripsi / Mahasiswa <span class="text-danger">*</span></label>
+                      <select class="form-select" id="bimbSkripsi" required></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="bimbDosen" class="form-label fw-semibold">Dosen Pembimbing <span class="text-danger">*</span></label>
+                      <select class="form-select" id="bimbDosen" required></select>
+                      <div class="form-text" id="bimbDosenHint">Hanya menampilkan pembimbing resmi untuk skripsi terpilih.</div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="bimbTanggal" class="form-label fw-semibold">Tanggal Bimbingan <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" id="bimbTanggal" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="bimbTopik" class="form-label fw-semibold">Topik / Bab Bahasan <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="bimbTopik" placeholder="Contoh: Bab 4 Pengujian Sistem" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="bimbStatus" class="form-label fw-semibold">Status Sesi <span class="text-danger">*</span></label>
+                      <select class="form-select" id="bimbStatus" required>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Revisi">Revisi</option>
+                        <option value="Dibatalkan">Dibatalkan</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="bimbCatatan" class="form-label fw-semibold">Catatan / Arahan Dosen</label>
+                      <textarea class="form-control" id="bimbCatatan" rows="3" placeholder="Tuliskan catatan revisi atau persetujuan dosen..."></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-gold rounded-pill px-4"><i class="bi bi-save2-fill me-1"></i> Simpan Sesi Bimbingan</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Form Tab 4: Jadwalkan Sidang & Penguji -->
+            <div class="tab-pane fade" id="tab-form-sidang" role="tabpanel">
+              <div class="app-card p-4">
+                <h3 class="h6 fw-bold mb-3 text-success"><i class="bi bi-calendar-plus-fill me-2"></i>Form Jadwal Sidang &amp; Penugasan Penguji</h3>
+                <form id="formAddSidang" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="sdgSkripsi" class="form-label fw-semibold">Skripsi / Mahasiswa <span class="text-danger">*</span></label>
+                      <select class="form-select" id="sdgSkripsi" required></select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="sdgJenis" class="form-label fw-semibold">Jenis Sidang <span class="text-danger">*</span></label>
+                      <select class="form-select" id="sdgJenis" required>
+                        <option value="Proposal">Proposal</option>
+                        <option value="Hasil">Hasil</option>
+                        <option value="Pendadaran">Pendadaran</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="sdgTanggal" class="form-label fw-semibold">Tanggal Sidang <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" id="sdgTanggal" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sdgRuang" class="form-label fw-semibold">Ruang Sidang <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="sdgRuang" placeholder="Contoh: R.201" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sdgHasil" class="form-label fw-semibold">Hasil Sidang</label>
+                      <select class="form-select" id="sdgHasil">
+                        <option value="Terjadwal">Terjadwal</option>
+                        <option value="Lulus">Lulus</option>
+                        <option value="Lulus dengan revisi">Lulus dengan revisi</option>
+                        <option value="Tidak Lulus">Tidak Lulus</option>
+                      </select>
+                    </div>
+                    <div class="col-12"><hr class="my-1"><div class="small fw-bold text-muted">Penugasan Tim Penguji Awal (Setiap dosen harus unik dalam 1 sidang)</div></div>
+                    <div class="col-md-4">
+                      <label for="sdgKetua" class="form-label fw-semibold">Ketua Penguji (Opsional)</label>
+                      <select class="form-select" id="sdgKetua"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sdgP1" class="form-label fw-semibold">Penguji 1</label>
+                      <select class="form-select" id="sdgP1"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sdgP2" class="form-label fw-semibold">Penguji 2</label>
+                      <select class="form-select" id="sdgP2"></select>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-navy rounded-pill px-4"><i class="bi bi-calendar-check me-1"></i> Simpan Jadwal Sidang</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Form Tab 5: Input Hasil Akhir Skripsi + Pratinjau Grade Real-Time & Tooltip -->
+            <div class="tab-pane fade" id="tab-form-hasil" role="tabpanel">
+              <div class="app-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <h3 class="h6 fw-bold mb-0 text-warning"><i class="bi bi-award-fill me-2"></i>Form Input Hasil Akhir Skripsi</h3>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill" data-bs-toggle="tooltip" data-bs-placement="left" title="Skala Grade: 85–100 = A | 70–84.99 = B | 55–69.99 = C | 0–54.99 = D">
+                    <i class="bi bi-question-circle-fill me-1"></i> Aturan Skala Grade
+                  </button>
+                </div>
+                <div id="alertAllHaveHasil" class="alert alert-info rounded-4 d-none">
+                  <i class="bi bi-check-circle-fill me-2"></i> Seluruh mahasiswa sudah memiliki arsip hasil akhir skripsi.
+                </div>
+                <form id="formAddHasil" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="hslNim" class="form-label fw-semibold">Mahasiswa (Belum Punya Hasil Akhir) <span class="text-danger">*</span></label>
+                      <select class="form-select" id="hslNim" required></select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="hslTanggal" class="form-label fw-semibold">Tanggal Selesai <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" id="hslTanggal" required>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="hslStatus" class="form-label fw-semibold">Status Kelulusan <span class="text-danger">*</span></label>
+                      <select class="form-select" id="hslStatus" required>
+                        <option value="Lulus">Lulus</option>
+                        <option value="Lulus dengan revisi">Lulus dengan revisi</option>
+                        <option value="Belum Lulus">Belum Lulus</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="hslJudulAkhir" class="form-label fw-semibold">Judul Akhir Skripsi <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="hslJudulAkhir" placeholder="Judul final setelah revisi sidang..." required>
+                    </div>
+                    <div class="col-12">
+                      <label for="hslAbstrak" class="form-label fw-semibold">Abstrak Singkat <span class="text-danger">*</span></label>
+                      <textarea class="form-control" id="hslAbstrak" rows="3" placeholder="Ringkasan penelitian dan hasil utama..." required></textarea>
+                    </div>
+                    <div class="col-md-5">
+                      <label for="hslNilai" class="form-label fw-semibold">
+                        Nilai Akhir (0 – 100) <span class="text-danger">*</span>
+                        <i class="bi bi-info-circle-fill text-primary ms-1" data-bs-toggle="tooltip" data-bs-placement="top" title="A: ≥85 | B: 70–84.99 | C: 55–69.99 | D: <55"></i>
+                      </label>
+                      <input type="number" class="form-control form-control-lg fw-bold" id="hslNilai" min="0" max="100" step="0.01" placeholder="Contoh: 88.50" required>
+                      <div class="invalid-feedback">Nilai wajib di antara 0 sampai 100.</div>
+                    </div>
+                    <div class="col-md-7">
+                      <label class="form-label fw-semibold">Pratinjau Grade Otomatis (Real-Time)</label>
+                      <div class="grade-preview-box" id="gradePreviewBox">
+                        <div class="grade-circle grade-none" id="gradePreviewCircle">-</div>
+                        <div>
+                          <div class="fw-bold fs-6" id="gradePreviewTitle">Ketik nilai akhir (0–100)</div>
+                          <div class="small text-muted" id="gradePreviewDesc">Badge grade akan langsung muncul otomatis mengikuti aturan skala nilai UPGRIS.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="hslFilePath" class="form-label fw-semibold">Path Berkas Arsip PDF (Simulasi) <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="hslFilePath" placeholder="/arsip/skripsi/25670058.pdf" required>
+                      <div class="form-text">Harus berakhiran <code>.pdf</code></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="hslCatatan" class="form-label fw-semibold">Catatan Akhir Penguji</label>
+                      <input type="text" class="form-control" id="hslCatatan" placeholder="Contoh: Revisi telah disetujui seluruh penguji">
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-gold rounded-pill px-4" id="btnSubmitHasil"><i class="bi bi-check2-circle me-1"></i> Simpan Hasil Akhir Skripsi</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: LAPORAN & INFORMASI ==================== -->
+        <section id="view-laporan" class="view-section" aria-label="Laporan dan Informasi">
+          <div class="module-banner no-print">
+            <img src="assets/img/banner-laporan.svg" alt="Banner Laporan" class="module-banner-bg">
+            <div class="module-banner-overlay d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <span class="badge bg-warning text-dark rounded-pill mb-2"><i class="bi bi-bar-chart-steps me-1"></i>Query Analitik SQL</span>
+                <h1 class="h3 fw-bold mb-1">Laporan, Statistik &amp; Rekapitulasi</h1>
+                <p class="mb-0 small text-white text-opacity-90">Visualisasi Chart.js dinamis, statistik agregasi (<code>COUNT/AVG/MAX/MIN</code>), insight <code>LEFT/RIGHT JOIN</code>, Export CSV &amp; Cetak.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-light rounded-pill fw-bold text-dark" id="btnPrintReport">
+                  <i class="bi bi-printer-fill me-1"></i> Cetak Laporan
+                </button>
+                <button type="button" class="btn btn-gold rounded-pill" id="btnExportAllCsv">
+                  <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> Export CSV Rekap
+                </button>
+                <button type="button" class="btn btn-danger rounded-pill" id="btnLaporanReset">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Data
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Statistik Nilai Akhir -->
+          <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+            <div class="col">
+              <div class="app-card p-3 border-start border-4 border-primary h-100">
+                <div class="small text-muted fw-semibold">Jumlah Hasil (COUNT)</div>
+                <div class="h3 fw-extrabold text-primary mb-0" id="statCountHasil">0</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="app-card p-3 border-start border-4 border-success h-100">
+                <div class="small text-muted fw-semibold">Rata-rata Nilai (AVG)</div>
+                <div class="h3 fw-extrabold text-success mb-0" id="statAvgHasil">0.00</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="app-card p-3 border-start border-4 border-warning h-100">
+                <div class="small text-muted fw-semibold">Nilai Tertinggi (MAX)</div>
+                <div class="h3 fw-extrabold text-warning mb-0" id="statMaxHasil">0.00</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="app-card p-3 border-start border-4 border-danger h-100">
+                <div class="small text-muted fw-semibold">Nilai Terendah (MIN)</div>
+                <div class="h3 fw-extrabold text-danger mb-0" id="statMinHasil">0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Rentang Tanggal (BETWEEN) -->
+          <div class="app-card p-3 mb-4 no-print">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="fw-bold small"><i class="bi bi-funnel-fill text-primary me-1"></i>Filter Rentang Tanggal Bimbingan (Simulasi SQL <code>BETWEEN</code>)</div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <input type="date" class="form-control form-control-sm" id="repDateStart" style="width:155px;">
+                <span class="small text-muted">s/d</span>
+                <input type="date" class="form-control form-control-sm" id="repDateEnd" style="width:155px;">
+                <button type="button" class="btn btn-sm btn-navy rounded-pill" id="btnApplyReportDate">Terapkan</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" id="btnResetReportDate">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Grafik Chart.js Laporan -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-bar-chart-fill text-success me-2"></i>Sesi Bimbingan per Mahasiswa</h3>
+                </div>
+                <div class="p-3"><div class="chart-box"><canvas id="chartBimbinganMhs"></canvas></div></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-diagram-2-fill text-primary me-2"></i>Beban Dosen (Membimbing vs Menguji)</h3>
+                </div>
+                <div class="p-3"><div class="chart-box"><canvas id="chartBebanDosen"></canvas></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Rekap Bimbingan & Beban Dosen -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0">Rekap Bimbingan per Mahasiswa</h3>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill no-print" id="btnExportRekapMhsCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th>Mahasiswa</th>
+                        <th class="text-center">Total Sesi</th>
+                        <th class="text-center">Selesai</th>
+                        <th class="text-center">Revisi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyRekapMhs"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h3 class="h6 fw-bold mb-0">Rekap Beban Kerja Dosen</h3>
+                  <button type="button" class="btn btn-sm btn-outline-success rounded-pill no-print" id="btnExportRekapDsnCsv"><i class="bi bi-download me-1"></i>CSV</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th>Dosen</th>
+                        <th class="text-center">Skripsi Dibimbing</th>
+                        <th class="text-center">Sesi Bimbingan</th>
+                        <th class="text-center">Sidang Diuji</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyRekapDsn"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Query Insights (LEFT JOIN / RIGHT JOIN) -->
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="app-card p-3 h-100 border-top border-4 border-warning">
+                <h3 class="h6 fw-bold mb-2"><i class="bi bi-exclamation-circle-fill text-warning me-1"></i>Skripsi Tanpa Pembimbing 2</h3>
+                <div id="insightNoP2" class="small"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="app-card p-3 h-100 border-top border-4 border-info">
+                <h3 class="h6 fw-bold mb-2"><i class="bi bi-person-dash-fill text-info me-1"></i>Dosen Tanpa Tugas Membimbing</h3>
+                <div id="insightIdleDsn" class="small"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="app-card p-3 h-100 border-top border-4 border-danger">
+                <h3 class="h6 fw-bold mb-2"><i class="bi bi-hourglass-split text-danger me-1"></i>Belum Ada Hasil Akhir</h3>
+                <div id="insightNoHasil" class="small"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: INFO SISTEM & ERD ==================== -->
+        <section id="view-tentang" class="view-section" aria-label="Info Sistem dan ERD">
+          <div class="module-banner">
+            <img src="assets/img/banner-master.svg" alt="Banner Info Sistem" class="module-banner-bg">
+            <div class="module-banner-overlay">
+              <span class="badge bg-warning text-dark rounded-pill mb-2"><i class="bi bi-diagram-3-fill me-1"></i>Dokumentasi Arsitektur</span>
+              <h1 class="h3 fw-bold mb-1">Info Sistem, Tim Kelompok &amp; ERD 8 Tabel</h1>
+              <p class="mb-0 small text-white text-opacity-90">Selaras dengan laporan <strong>Proyek Akhir Sistem Basis Data Part 1 &amp; 2</strong> — Database <code>bimbingan_skripsi</code> (InnoDB, 3NF).</p>
+            </div>
+          </div>
+
+          <!-- Profil Kelompok -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <div class="app-card p-4 h-100 border-start border-4 border-primary">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/img/avatar-mhs-25670041.svg" alt="Muhibat Yazid" class="avatar-lg">
+                  <div>
+                    <span class="badge badge-soft-info rounded-pill mb-1">Anggota 1</span>
+                    <h3 class="h5 fw-bold mb-0">Muhibat Yazid</h3>
+                    <div class="text-muted small">NIM: <code>25670041</code> • Informatika UPGRIS</div>
+                  </div>
+                </div>
+                <p class="small mb-0"><strong>Struktur &amp; Tampilan Website:</strong> Semantik HTML5 (<code>index.html</code>), tema warna akademik UPGRIS, gradient card, Dark/Light Mode, <code>@media print</code> (<code>css/style.css</code>), responsivitas Bootstrap 5, serta seluruh aset SVG <em>full-color</em> di <code>assets/img/</code>.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="app-card p-4 h-100 border-start border-4 border-success">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/img/avatar-mhs-25670058.svg" alt="Raihan Haidar Hamid" class="avatar-lg">
+                  <div>
+                    <span class="badge badge-soft-success rounded-pill mb-1">Anggota 2</span>
+                    <h3 class="h5 fw-bold mb-0">Raihan Haidar Hamid</h3>
+                    <div class="text-muted small">NIM: <code>25670058</code> • Informatika UPGRIS</div>
+                  </div>
+                </div>
+                <p class="small mb-0"><strong>Fitur &amp; Interaksi Website:</strong> Struktur seed data 8 tabel (<code>js/data.js</code>), navigasi SPA, validasi form &amp; aturan integritas relasional (<code>UNIQUE</code>, <code>CHECK</code>, <code>RESTRICT</code>, <code>CASCADE</code>), CRUD penuh, Chart.js dinamis, pratinjau grade + tooltip, Export CSV, Print, &amp; <code>localStorage</code> (<code>js/app.js</code>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagram ERD Relasional SVG -->
+          <div class="app-card p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h3 class="h5 fw-bold mb-0"><i class="bi bi-diagram-3-fill text-primary me-2"></i>Diagram ERD Relasional (8 Tabel Utama)</h3>
+                <small class="text-muted">Seluruh PK, FK, constraint UNIQUE, dan kardinalitas sesuai skema MySQL <code>bimbingan_skripsi</code></small>
+              </div>
+              <span class="badge badge-soft-warning rounded-pill px-3 py-2">Normalisasi 3NF • InnoDB</span>
+            </div>
+            <div class="erd-frame">
+              <img src="assets/img/erd-relasional.svg" alt="Diagram ERD Relasional Database bimbingan_skripsi">
+            </div>
+          </div>
+
+          <!-- Catatan Perubahan Data SBD Part 2 -->
+          <div class="app-card p-4">
+            <h3 class="h6 fw-bold mb-3"><i class="bi bi-journal-code text-warning me-2"></i>Catatan Penyesuaian Data dari Proyek SBD Part 2</h3>
+            <ul class="small mb-0" id="catatanRevisiList"></ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="app-footer no-print">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <strong>SIM-BS</strong> — Proyek Akhir Desain Web &amp; Sistem Basis Data • <strong>Muhibat Yazid (25670041)</strong> &amp; <strong>Raihan Haidar Hamid (25670058)</strong> — UPGRIS
+          </div>
+          <div class="badge badge-soft-warning rounded-pill px-3 py-2">
+            <i class="bi bi-info-circle-fill me-1"></i> Simulasi Front-End — Data disimpan sementara di browser (localStorage)
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- 1. Modal Detail Universal & Manajemen Relasi (Pembimbing / Penguji) -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header text-white border-0" style="background:linear-gradient(90deg,#0F2C59,#1E56A0);">
+          <h5 class="modal-title fw-bold" id="detailModalTitle">Detail Data</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4" id="detailModalBody"></div>
+        <div class="modal-footer border-0 bg-body-tertiary">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal Edit Universal -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header text-dark border-0" style="background:linear-gradient(90deg,#F59E0B,#FDE047);">
+          <h5 class="modal-title fw-bold" id="editModalTitle"><i class="bi bi-pencil-square me-2"></i>Edit Data</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <form id="editModalForm" novalidate>
+          <div class="modal-body p-4" id="editModalBody"></div>
+          <div class="modal-footer border-0 bg-body-tertiary">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-navy rounded-pill px-4"><i class="bi bi-check-lg me-1"></i>Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Konfirmasi Hapus / Reset -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 bg-danger text-white">
+          <h5 class="modal-title fw-bold" id="confirmModalTitle"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Aksi</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4" id="confirmModalBody">Apakah Anda yakin ingin melanjutkan?</div>
+        <div class="modal-footer border-0 bg-body-tertiary">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmOk">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 no-print" id="toastContainer" style="z-index:1090;"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

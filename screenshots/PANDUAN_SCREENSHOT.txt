@@ -1,0 +1,15 @@
+PANDUAN PENGAMBILAN SCREENSHOT UNTUK PENGUMPULAN PROYEK
+========================================================
+Ambil screenshot tampilan asli website dari browser (Chrome/Edge) lalu simpan di folder ini:
+
+1. desktop-beranda.png         -> Halaman Beranda (layar laptop >= 1280px, mode terang)
+2. desktop-beranda-dark.png    -> Halaman Beranda dalam mode gelap (Dark Mode)
+3. desktop-data-master.png     -> Tab Mahasiswa & Dosen (tampilan tabel atau kartu profil)
+4. desktop-transaksi.png       -> Tab Data Skripsi & Pembimbing / Riwayat Bimbingan / Jadwal Sidang
+5. desktop-formulir.png        -> Halaman Formulir Input Terpadu & Pratinjau Grade Real-Time
+6. desktop-laporan.png         -> Halaman Laporan & Informasi (grafik + rekap + statistik nilai)
+7. desktop-info-erd.png        -> Modal / Halaman Info Sistem & Relasi Database (ERD 8 Tabel)
+8. mobile-beranda.png          -> Tampilan smartphone (DevTools Responsive 375x812px)
+
+Setelah screenshot tersimpan, pastikan seluruh file sudah ikut ter-commit ke repository GitHub
+dan masuk ke dalam arsip ZIP cadangan: ProyekDesainWeb_Kelompok_SistemBimbinganSkripsi.zip
